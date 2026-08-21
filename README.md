@@ -118,6 +118,12 @@ platformio device monitor -b 115200
 它们统一通过 `cmd_bus` 模块投递到同一个 FreeRTOS 队列,由主循环 `cmd_bus_dispatch()`
 取出并交给 `motor_command_dispatch()` 执行。新增控制方式只需调用 `cmd_bus_post()`。
 
+底层基于 FreeRTOS(Arduino-ESP32 框架本身就运行在 FreeRTOS 之上):
+
+- **命令总线** = 一个 `xQueueCreate` 队列;四路输入用 `xQueueSend` 投递,主循环用 `xQueueReceive` 取出。
+- **WiFi 独立任务** = `xTaskCreatePinnedToCore` 固定在 core 0 上运行 `wifi_task()`,`server.accept()` 的阻塞不再卡主循环。
+- **电机命令执行**始终在主循环单线程串行执行,天然无竞态。
+
 ## 许可证
 
 [MIT](./LICENSE)
