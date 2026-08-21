@@ -1,0 +1,10 @@
+# ===== Altium Designer 工作文件 (本地备份, 不提交) =====
+# History 是 Altium 自动生成的版本快照, Logs 是 ECO 修改记录, Previews 是缩略图。
+BLDC_Driver/History/
+BLDC_Driver/Project Logs for BLDC_Driver/
+BLDC_Driver/__Previews/
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+desktop.ini
