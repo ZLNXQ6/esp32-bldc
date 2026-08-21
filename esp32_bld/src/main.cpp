@@ -151,10 +151,13 @@ void loop()
     if (rx_cmd >= '1' && rx_cmd <= '6') {
       rx_cmd -= '0';
     }
+#if DEBUG_MODE
     if (rx_cmd == '7') {
       // 调试: 循环切换霍尔偏移(60° 步进), 找能让电机转的那一个
       cycle_phase_perm();
-    } else {
+    } else
+#endif
+    {
       cmd_bus_post(rx_cmd);
     }
   }
@@ -182,18 +185,24 @@ void loop()
     pid_timer_flag = false;
     bldcm_pid_control();
 
-    // 堵转检测 (临时测试模式: 只告警不关断, 方便万用表量电压; 验证完恢复 set_bldcm_disable)
+    // 堵转检测
     if (motor_is_running() && motor_check_stall()) {
+#if DEBUG_MODE
+      // 调试模式: 只告警不断电, 方便万用表量电压
       Serial.println("!! STALL (hold, not disabling)");
-      // set_bldcm_disable();   // 临时注释掉, 保持 PWM 输出
       digitalWrite(PIN_LED, HIGH);  // 点亮 LED 报警
+#else
+      Serial.println("!! STALL, motor disabled");
+      set_bldcm_disable();          // 正式运行: 堵转直接关断
+#endif
     }
   }
 
   // ---------- 5. 处理霍尔事件 (浮点转速计算, 移出中断) ----------
   motor_tim_process_hall_event();
 
-  // ---------- 6. 霍尔状态监控 (临时诊断) ----------
+#if DEBUG_MODE
+  // ---------- 6. 霍尔状态监控 (调试) ----------
   // 手转电机, 霍尔值应按 1→3→2→6→4→5 (或反向) 循环变化;
   // 若始终是 0x00 或 0x07, 说明霍尔没供电或接线错误。
   static uint8_t last_hall_dbg = 0xFF;
@@ -202,6 +211,7 @@ void loop()
     last_hall_dbg = hall_dbg;
     Serial.printf("[HALL] 0x%02X\n", hall_dbg);
   }
+#endif
 
   // ---------- 7. 主循环延时 ----------
   delay(10);

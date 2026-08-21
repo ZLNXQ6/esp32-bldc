@@ -131,6 +131,13 @@ typedef struct {
 #define ENABLE_SERIAL_CMD   1               // 串口命令输入 (1=开)
 #define ENABLE_KEY_SCAN     1               // 物理按键扫描 (1=开)
 
+/* ===================== 调试开关 =====================
+ * 1 = 打开调试功能: 霍尔偏移切换(串口发 '7')、霍尔状态打印、PID 输出、堵转保持模式。
+ *     用于调试电机时打开。
+ * 0 = 关闭 (正式运行 / 开源展示时用, 此时堵转会正常关断电机)。
+ */
+#define DEBUG_MODE          0               // 调试模式 (0=关)
+
 /* ===================== BLE 蓝牙控制 (nRF Connect) ===================== */
 #define BLE_DEVICE_NAME     "BLDC"          // BLE 广播名 (nRF Connect 里看到的名字)
 

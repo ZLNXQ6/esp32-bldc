@@ -38,9 +38,11 @@ motor_dir_t get_bldcm_direction(void)
 void set_bldcm_enable(void)
 {
   bldcm_data.is_enable = 0;
+#if DEBUG_MODE
   // 诊断: 打印启动瞬间的霍尔状态(hex)、占空比、方向
   Serial.printf(">> [DIAG] hall=0x%02X duty=%d dir=%d\n",
                 get_hall_state(), bldcm_data.dutyfactor, bldcm_data.direction);
+#endif
   hall_enable();
   s_motor_running = true;
 }
@@ -83,8 +85,10 @@ void bldcm_pid_control(void)
     if (cont_val > PWM_PERIOD_COUNT) cont_val = PWM_PERIOD_COUNT;
     set_bldcm_speed((uint16_t)cont_val);
 
+#if DEBUG_MODE
     Serial.printf("actl:%d tgt:%.0f ctrl:%.0f\n",
                   speed_actual, get_pid_target(), cont_val);
+#endif
   }
 }
 
