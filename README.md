@@ -9,9 +9,9 @@
 
 ## 硬件
 
-- 主控:**WeAct Studio ESP32 Core V1.1**(ESP32-D0WD-V3,双核,自带 WiFi + 蓝牙)
-- 驱动板:三相 N 沟道 MOSFET 逆变桥 (如 NYC065N07T)
-- 电机:带霍尔传感器的三相无刷直流电机
+- **主控板**:WeAct Studio ESP32 Core V1.1(ESP32-D0WD-V3,双核,自带 WiFi + 蓝牙)
+- **驱动板**:自研 `BLDC_Driver`(Altium 设计,三相 N 沟道 MOSFET 逆变桥,功率管 NYC065N07T;板尺寸 152.4 × 101.6 mm,约 107 个元件)
+- **电机**:带霍尔传感器的三相无刷直流电机
 
 ## 功能特性
 
